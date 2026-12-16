@@ -38,7 +38,7 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 </head>
 <body>
 
-<div data-lang="nl" id="app">
+<div data-lang="nl" id="app" data-service="home">
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
 <symbol id="i-phone" viewbox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"></path></symbol>
 <symbol id="i-wa" viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.25-.12-1.47-.72-1.7-.8s-.39-.13-.56.12-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.56-1.35-.77-1.85s-.4-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.27 3.77c1.58.68 2.2.74 3 .62a2.55 2.55 0 0 0 1.67-1.18 2.07 2.07 0 0 0 .15-1.18c-.07-.1-.23-.17-.48-.29" fill="currentColor"></path></symbol>
@@ -47,8 +47,9 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <header>
 <div class="wrap bar">
 <a aria-label="Kerton Onderhoudsbedrijf" class="logo" href="./">
-<b>Kerton<i>.</i></b><span class="logo-sub">Onderhoudsbedrijf</span>
+<svg aria-hidden="true"><use href="#i-bolt"></use></svg><b>Kerton<i>.</i></b>
 </a>
+<nav class="sections" aria-label="Hoofdmenu"><a href="#diensten">Diensten</a><a href="#werkgebied">Werkgebied</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <a class="btn btn-volt btn-sm hcall" href="tel:+31853334844"><svg><use href="#i-phone"></use></svg>085 333 48 44</a>
 <nav aria-label="Taal / Language" class="lang"><a aria-current="page" href="./" hreflang="nl">NL</a><a href="en/" hreflang="en">EN</a></nav>
 </div>
@@ -56,30 +57,98 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <main id="top">
 <section class="hero">
 <div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="label eyebrow"><svg aria-hidden="true"><use href="#i-bolt"></use></svg>Den Haag · 24/7 spoedservice</p>
+<h1 class="display">Elektricien in <br><em>de Randstad</em></h1>
+<p class="lede">Stroom uit? Bel ons dag en nacht. Voor een nieuwe groepenkast, laadpaal of andere klus kun je via WhatsApp een offerte aanvragen.</p>
+<div class="ctas">
+<a class="btn btn-volt" href="tel:+31853334844"><svg aria-hidden="true"><use href="#i-phone"></use></svg><span>Bel direct<small>085 333 48 44</small></span></a>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20zoek%20een%20elektricien.%20Kunnen%20jullie%20me%20helpen%20met%20een%20prijs%20en%20een%20afspraak%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg><span>WhatsApp<small>Offerte aanvragen</small></span></a>
+</div>
+<p class="hint">App je woonplaats en je klus. Een foto mag erbij.</p>
+</div>
 <div class="hero-photo">
 <img alt="Elektricien installeert een wandcontactdoos" fetchpriority="high" height="933" sizes="(min-width: 860px) 560px, 100vw" src="images/hero.webp" srcset="images/hero-800.webp 800w, images/hero.webp 1400w" width="1400"/>
-<div class="live label"><span>24/7 spoedservice</span></div>
-</div>
-<div class="hero-copy">
-<h1 class="label eyebrow"><span>Elektricien in Den Haag en omgeving</span></h1>
-<p class="display"><span>Stroom uit? <em>Wij</em> lossen het op.</span></p>
-<p class="lede"><span>Van een nieuwe groepenkast tot een stopcontact dat niet meer werkt. Wij leggen elektra aan, vinden storingen en komen met spoed als het echt niet kan wachten. Van Den Haag tot Rotterdam, Amsterdam en Utrecht.</span></p>
-<div class="ctas">
-<a class="btn btn-volt" href="tel:+31853334844"><svg><use href="#i-phone"></use></svg><span>Bel direct</span></a>
-<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20elektra.%20Ik%20stuur%20een%20foto%20mee%3A" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>WhatsApp</a>
-</div>
+<a class="coverage" href="#werkgebied"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Den Haag, Rotterdam, Delft en omgeving</a>
 </div>
 </div>
 </section>
 <section aria-label="Kerton" class="trust">
 <ul class="wrap trust-list">
-<li><b>24/7</b><span>bereikbaar, ook in het weekend</span></li>
-<li><b>± 100 km</b><span>rond Den Haag</span></li>
-<li><b>KvK 90056310</b><span>geregistreerd bedrijf</span></li>
-<li><b>Foto via WhatsApp</b><span>wij denken vooraf mee</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg><b>24/7 spoedservice</b><span>Ook in het weekend</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><b>Regio Den Haag</b><span>Tot circa 100 km</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a8.6 8.6 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 10h8m-8 4h5"/></svg><b>Nederlands & Engels</b><span>Bellen of WhatsApp</span></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2 6 3.2 9 3.5C21 14 19 19 12 22 5 19 3 14 3 5.5 6 5.2 9.5 4 12 2Z"/><path d="m8 12 2.5 2.5L16 9"/></svg><b>KvK 90056310</b><span>Geregistreerd bedrijf</span></li>
 </ul>
 </section>
-<section class="spoed" id="spoed">
+<section class="services" id="diensten">
+<div class="wrap">
+<div class="sec-head">
+<p class="label"><span>Diensten</span></p>
+<h2>Waarmee kunnen we je helpen?</h2>
+</div>
+<div class="kast">
+<article class="groep" data-service="fault">
+<h3><span>Storingen &amp; reparaties</span></h3>
+<ul>
+<li><b>Stroomstoringen oplossen</b><span>Diagnose en herstel van het elektriciteitsnet in huis</span></li>
+<li><b>Kortsluiting oplossen</b><span>Oorzaak vinden en probleem verhelpen</span></li>
+<li><b>Stroomuitval verhelpen</b><span>Stroom terug bij defecte bedrading binnenshuis</span></li>
+<li><b>Andere storingen</b><span>Diagnose en reparatie van overige storingen</span></li>
+</ul>
+<a class="more-link" href="/spoed-elektricien/">Meer over storingen →</a>
+<a class="btn btn-volt" href="tel:+31853334844"><svg aria-hidden="true"><use href="#i-phone"></use></svg>Bel de spoedlijn</a>
+</article>
+<article class="groep" data-service="fuse_box">
+<div class="groep-photo"><img alt="Groepenkast met installatieautomaten" height="900" loading="lazy" src="images/panel.webp" width="506"/></div>
+<h3><span>Groepenkast &amp; meterkast</span></h3>
+<ul>
+<li><b>Groepenkast vervangen</b><span>Oude kast eruit, nieuwe groepenkast erin</span></li>
+<li><b>Meterkast aanpassen</b><span>Modernisering van de elektra in de meterkast, onderdelen plaatsen of vervangen</span></li>
+</ul>
+<a class="more-link" href="/groepenkast-vervangen/">Meer over groepenkasten →</a>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20wil%20mijn%20groepenkast%20laten%20vervangen%20of%20uitbreiden.%20Kan%20ik%20een%20offerte%20krijgen%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Offerte via WhatsApp</a>
+</article>
+<article class="groep" data-service="ev_charger">
+<div class="groep-photo"><img alt="Laadpaal aan een bakstenen gevel" height="832" loading="lazy" src="images/laadpaal.webp" width="900"/></div>
+<h3><span>Laadpalen</span></h3>
+<ul>
+<li><b>Laadpaal installeren</b><span>Laadpaal voor je elektrische auto, inclusief de aansluiting in de meterkast</span></li>
+</ul>
+<a class="more-link" href="/laadpaal-installeren/">Meer over laadpalen →</a>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20wil%20thuis%20een%20laadpaal%20laten%20installeren.%20Kan%20ik%20een%20offerte%20krijgen%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Offerte via WhatsApp</a>
+</article>
+<article class="groep" data-service="wiring">
+<h3><span>Elektrische installaties</span></h3>
+<ul>
+<li><b>Elektra aanleggen</b><span>Nieuwe bedrading in huizen en appartementen</span></li>
+<li><b>Elektra voor nieuwbouw</b><span>Complete installatie in nieuwbouw</span></li>
+<li><b>Schakelaars en bekabeling</b><span>Kabels trekken, schakelaars en stopcontacten plaatsen of vervangen</span></li>
+<li><b>Perilex aansluitingen</b><span>Perilex-contactdoos voor kookplaat en keukenapparatuur</span></li>
+</ul>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20wil%20elektra%20laten%20aanleggen.%20Wat%20hebben%20jullie%20nodig%20voor%20een%20offerte%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Offerte via WhatsApp</a>
+</article>
+<article class="groep" data-service="lighting">
+<div class="groep-photo"><img alt="Slaapkamer met indirecte LED-verlichting" height="900" loading="lazy" src="images/led.webp" width="900"/></div>
+<h3><span>Verlichting</span></h3>
+<ul>
+<li><b>LED-verlichting aansluiten</b><span>LED-strips, spots en armaturen aansluiten</span></li>
+<li><b>Lampen installeren</b><span>Hanglampen, plafond- en wandlampen ophangen</span></li>
+</ul>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20wil%20verlichting%20laten%20installeren.%20Kan%20ik%20een%20offerte%20krijgen%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Offerte via WhatsApp</a>
+</article>
+<article class="groep" data-service="renovation">
+<h3><span>Elektra renovatie</span></h3>
+<ul>
+<li><b>Oude gebouwen renoveren</b><span>Verouderde bedrading vervangen en vernieuwen</span></li>
+<li><b>Renovatie van elektra</b><span>Gedeeltelijke of volledige vernieuwing tijdens een verbouwing</span></li>
+</ul>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20wil%20de%20elektra%20laten%20vernieuwen.%20Kunnen%20we%20de%20mogelijkheden%20en%20kosten%20bespreken%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Offerte via WhatsApp</a>
+</article>
+</div>
+</div>
+</section>
+<section class="spoed" id="spoed" data-service="fault">
 <div class="wrap">
 <div class="spoed-intro">
 <p class="label"><span>Spoedservice · storingsdienst</span></p>
@@ -93,10 +162,10 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <li><svg><use href="#i-bolt"></use></svg><span>Gevaarlijke of acute storingen veilig maken</span></li>
 </ul>
 <div class="spoed-call">
-<p class="spoed-num">085 333 48 44</p>
+<p class="spoed-num"><a href="tel:+31853334844">085 333 48 44</a></p>
 <div class="ctas">
 <a class="btn btn-volt" href="tel:+31853334844"><svg><use href="#i-phone"></use></svg><span>Bel spoedlijn</span></a>
-<a class="btn btn-ghost wa-link" href="https://wa.me/31686467613?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20elektra.%20Ik%20stuur%20een%20foto%20mee%3A" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg><span>Stuur een foto</span></a>
+<a class="btn btn-ghost wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20heb%20een%20storing%20in%20huis.%20Wanneer%20kunnen%20jullie%20langskomen%20en%20wat%20zijn%20de%20kosten%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>Bericht via WhatsApp</a>
 </div>
 </div>
 </div>
@@ -112,76 +181,8 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <li><h3><span>Hebben de buren ook geen stroom?</span></h3><p><span>Dan is het een storing in het net. Bel het landelijke storingsnummer 0800-9009 van de netbeheerders.</span></p></li>
 <li><h3><span>Kijk in de meterkast</span></h3><p><span>Staat de aardlekschakelaar of een groep op uit? Zet eerst alle groepen onder die aardlekschakelaar uit en zet hem dan weer aan.</span></p></li>
 <li><h3><span>Groepen één voor één aan</span></h3><p><span>Slaat hij door bij één groep? Haal in die ruimtes alle stekkers eruit en probeer opnieuw. Zo vind je het apparaat dat de storing veroorzaakt.</span></p></li>
-<li class="warn"><h3><span>Ruik je brand of zie je schroeiplekken?</span></h3><p><span>Laat de groep uit, raak niets aan en bel direct 085 333 48 44. Dag en nacht.</span></p></li>
+<li class="warn"><h3><span>Ruik je brand of zie je schroeiplekken?</span></h3><p><span>Laat de groep uit, raak niets aan en bel direct <a href="tel:+31853334844">085 333 48 44</a>. Dag en nacht.</span></p></li>
 </ol>
-</div>
-</section>
-<section class="services" id="diensten">
-<div class="wrap">
-<div class="sec-head">
-<p class="label"><span>Diensten</span></p>
-<h2><span>Alles in de meterkast, en daarbuiten</span></h2>
-<p><span>Zes groepen, net als in je groepenkast. Staat jouw klus er niet bij? Stuur een bericht.</span></p>
-</div>
-<div class="kast">
-<article class="groep">
-<div class="groep-top"><span class="tag"><span>Groep 1</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Elektrische installaties</span></h3>
-<ul>
-<li><b>Elektra aanleggen</b><span>Nieuwe bedrading in huizen en appartementen</span></li>
-<li><b>Elektra voor nieuwbouw</b><span>Complete installatie in nieuwbouw</span></li>
-<li><b>Schakelaars en bekabeling</b><span>Kabels trekken, schakelaars en stopcontacten plaatsen of vervangen</span></li>
-<li><b>Perilex aansluitingen</b><span>Perilex-contactdoos voor kookplaat en keukenapparatuur</span></li>
-</ul>
-</article>
-<article class="groep">
-<div class="groep-photo"><img alt="Groepenkast met installatieautomaten" height="900" loading="lazy" src="images/panel.webp" width="506"/></div>
-<div class="groep-top"><span class="tag"><span>Groep 2</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Groepenkast &amp; meterkast</span></h3>
-<ul>
-<li><b>Groepenkast vervangen</b><span>Oude kast eruit, nieuwe groepenkast erin</span></li>
-<li><b>Meterkast aanpassen</b><span>Modernisering van de elektra in de meterkast, onderdelen plaatsen of vervangen</span></li>
-</ul>
-<a class="more-link" href="/groepenkast-vervangen/">Meer over groepenkast vervangen →</a>
-</article>
-<article class="groep">
-<div class="groep-top"><span class="tag"><span>Groep 3</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Storingen &amp; reparaties</span></h3>
-<ul>
-<li><b>Stroomstoringen oplossen</b><span>Diagnose en herstel van het elektriciteitsnet in huis</span></li>
-<li><b>Kortsluiting oplossen</b><span>Oorzaak vinden en probleem verhelpen</span></li>
-<li><b>Stroomuitval verhelpen</b><span>Stroom terug bij defecte bedrading binnenshuis</span></li>
-<li><b>Elektra problemen</b><span>Diagnose en reparatie van overige storingen</span></li>
-</ul>
-<a class="more-link" href="/spoed-elektricien/">Meer over spoed en storingen →</a>
-</article>
-<article class="groep">
-<div class="groep-photo"><img alt="Slaapkamer met indirecte LED-verlichting" height="900" loading="lazy" src="images/led.webp" width="900"/></div>
-<div class="groep-top"><span class="tag"><span>Groep 4</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Verlichting</span></h3>
-<ul>
-<li><b>LED-verlichting aansluiten</b><span>LED-strips, spots en armaturen aansluiten</span></li>
-<li><b>Lampen installeren</b><span>Hanglampen, plafond- en wandlampen ophangen</span></li>
-</ul>
-</article>
-<article class="groep">
-<div class="groep-top"><span class="tag"><span>Groep 5</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Elektra renovatie</span></h3>
-<ul>
-<li><b>Oude gebouwen renoveren</b><span>Verouderde bedrading vervangen en vernieuwen</span></li>
-<li><b>Renovatie van elektra</b><span>Gedeeltelijke of volledige vernieuwing tijdens een verbouwing</span></li>
-</ul>
-</article>
-<article class="groep">
-<div class="groep-photo"><img alt="Laadpaal aan een bakstenen gevel" height="832" loading="lazy" src="images/laadpaal.webp" width="900"/></div>
-<div class="groep-top"><span class="tag"><span>Groep 6</span></span><span aria-hidden="true" class="switch"></span></div>
-<h3><span>Laadpalen</span></h3>
-<ul>
-<li><b>Laadpaal installeren</b><span>Laadpaal voor je elektrische auto, inclusief de aansluiting in de meterkast</span></li>
-</ul>
-<a class="more-link" href="/laadpaal-installeren/">Meer over laadpaal installeren →</a>
-</article>
-</div>
 </div>
 </section>
 <section class="area" id="werkgebied">
@@ -224,7 +225,7 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 </details>
 <details class="qa">
 <summary><span>Zijn jullie echt 24/7 bereikbaar bij spoed?</span></summary>
-<p><span>Ja. Bij stroomuitval, kortsluiting of een gevaarlijke situatie kun je dag en nacht bellen naar 085 333 48 44, ook in het weekend.</span></p>
+<p><span>Ja. Bij stroomuitval, kortsluiting of een gevaarlijke situatie kun je dag en nacht bellen naar <a href="tel:+31853334844">085 333 48 44</a>, ook in het weekend.</span></p>
 </details>
 <details class="qa">
 <summary><span>Wat moet ik doen bij kortsluiting of stroomuitval?</span></summary>
@@ -244,7 +245,7 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 </details>
 <details class="qa">
 <summary><span>Hoe vraag ik een offerte of afspraak aan?</span></summary>
-<p><span>Bel 085 333 48 44 of stuur een WhatsApp naar +31 6 86467613. Een foto van de meterkast of het probleem helpt ons om snel in te schatten wat er nodig is.</span></p>
+<p><span>Bel <a href="tel:+31853334844">085 333 48 44</a> of stuur een WhatsApp naar <a class="wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20zoek%20een%20elektricien.%20Kunnen%20jullie%20me%20helpen%20met%20een%20prijs%20en%20een%20afspraak%3F" rel="noopener" target="_blank">+31 6 86467613</a>. Een foto van de meterkast of het probleem helpt ons om snel in te schatten wat er nodig is.</span></p>
 </details>
 </div>
 </div>
@@ -257,13 +258,13 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <p class="label"><span>Contact · bellen of WhatsApp</span></p>
 <h2><span>Even overleggen?</span></h2>
 <dl class="nums">
-<div><dt class="label"><span>Telefoon · ook spoed</span></dt><dd class="bignum" id="num">085 333 48 44</dd></div>
-<div><dt class="label"><span>Mobiel · WhatsApp</span></dt><dd class="midnum">+31 6 86467613</dd></div>
+<div><dt class="label"><span>Telefoon · ook spoed</span></dt><dd class="bignum" id="num"><a href="tel:+31853334844">085 333 48 44</a></dd></div>
+<div><dt class="label"><span>Mobiel · WhatsApp</span></dt><dd class="midnum"><a class="wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20zoek%20een%20elektricien.%20Kunnen%20jullie%20me%20helpen%20met%20een%20prijs%20en%20een%20afspraak%3F" rel="noopener" target="_blank">+31 6 86467613</a></dd></div>
 </dl>
 <button class="copy" id="copy" type="button"><span>Kantoornummer kopiëren</span></button>
 <div class="ctas">
 <a class="btn btn-volt" href="tel:+31853334844"><svg><use href="#i-phone"></use></svg><span>Bellen</span></a>
-<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20elektra.%20Ik%20stuur%20een%20foto%20mee%3A" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>WhatsApp</a>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20zoek%20een%20elektricien.%20Kunnen%20jullie%20me%20helpen%20met%20een%20prijs%20en%20een%20afspraak%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a>
 </div>
 </div>
 <div class="contact-photo"><img alt="Gereedschapsriem met schroevendraaiers" height="512" loading="lazy" src="images/tools.webp" width="480"/></div>
@@ -273,20 +274,20 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 </main>
 <footer>
 <div class="wrap">
-<span>© <span id="yr">2026</span> Kerton Onderhoudsbedrijf · KvK 90056310 · 085 333 48 44</span>
+<span>© <span id="yr">2026</span> Kerton Onderhoudsbedrijf · KvK 90056310 · <a href="tel:+31853334844">085 333 48 44</a></span>
 <span>Elektricien · 24/7 spoedservice</span>
 <span class="foot-links"><a href="/privacyverklaring/">Privacyverklaring</a><button class="linkbtn" id="ck-open" type="button">Cookie-instellingen</button></span>
 </div>
 </footer>
 <nav aria-label="Contact" class="callbar">
-<a class="btn btn-volt" href="tel:+31853334844"><svg><use href="#i-phone"></use></svg><span>Bel spoed</span></a>
-<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%2C%20ik%20heb%20een%20vraag%20over%20elektra.%20Ik%20stuur%20een%20foto%20mee%3A" rel="noopener" target="_blank"><svg><use href="#i-wa"></use></svg>WhatsApp</a>
+<a class="btn btn-volt" href="tel:+31853334844"><svg aria-hidden="true"><use href="#i-phone"></use></svg>Bel direct</a>
+<a class="btn btn-wa wa-link" href="https://wa.me/31686467613?text=Hallo%20Kerton%2C%20ik%20zoek%20een%20elektricien.%20Kunnen%20jullie%20me%20helpen%20met%20een%20prijs%20en%20een%20afspraak%3F" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a>
 </nav>
 </div>
 <script>(function(){document.getElementById('yr').textContent=new Date().getFullYear();var c=document.getElementById('copy');if(!c)return;c.addEventListener('click',function(){var lbl=c.innerHTML;function done(){c.textContent='Gekopieerd';setTimeout(function(){c.innerHTML=lbl},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var w=getSelection();w.removeAllRanges();w.addRange(r)}try{navigator.clipboard.writeText('+31853334844').then(done,sel)}catch(e){sel()}})})();</script>
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-  <p><b>Cookies.</b> Wij gebruiken analytische en advertentiecookies van Google om te meten hoe de site wordt gebruikt. Alleen met jouw toestemming. <a href="/privacyverklaring/">Meer info</a></p>
+  <p>Mogen we Google-cookies gebruiken voor statistieken en advertenties? <a href="/privacyverklaring/">Meer info</a></p>
   <div class="cookie-btns"><button type="button" id="ck-no">Weigeren</button><button type="button" class="ok" id="ck-yes">Accepteren</button></div>
 </div>
 <script>
@@ -300,14 +301,9 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
     dataLayer.push({event:'consent_update',consent:x});b.hidden=true;}
   document.getElementById('ck-yes').onclick=function(){set('granted')};
   document.getElementById('ck-no').onclick=function(){set('denied')};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-    var where=a.closest('header')?'header':a.closest('.callbar')?'sticky_bar':a.closest('.spoed')?'spoed':a.closest('.contact')?'contact':a.closest('.hero')?'hero':'other';
-    if(h.indexOf('tel:')===0){gtag('event','click_call',{link_location:where,transport_type:'beacon'});dataLayer.push({event:'click_call_gtm',link_location:where});}
-    else if(h.indexOf('wa.me')>-1){gtag('event','click_whatsapp',{link_location:where,transport_type:'beacon'});dataLayer.push({event:'click_whatsapp_gtm',link_location:where});}
-  });
 })();
 </script>
 <script>(function(){var o=document.getElementById("ck-open"),b=document.getElementById("cookie");if(o&&b)o.addEventListener("click",function(){b.hidden=false;var y=document.getElementById("ck-yes");if(y)y.focus()})})();</script>
+<script src="/assets/contact.js"></script>
 </body>
 </html>
