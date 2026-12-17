@@ -4,10 +4,33 @@
 <head>
 <meta charset="utf-8"/>
 <script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
-gtag('set','ads_data_redaction',true);
-try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var key = 'kerton-consent', choice;
+  function consent(value) {
+    var ads = value === 'granted' ? 'granted' : 'denied';
+    return {
+      analytics_storage: value === 'analytics' ? 'granted' : ads,
+      ad_storage: ads, ad_user_data: ads, ad_personalization: ads
+    };
+  }
+  gtag('consent', 'default', Object.assign(consent('denied'), {
+    functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500
+  }));
+  gtag('set', 'ads_data_redaction', true);
+  try {
+    choice = localStorage.getItem(key);
+    if (localStorage.getItem('kerton-internal') === '1') window['ga-disable-G-FKY0PTZJH2'] = true;
+  } catch(e) {}
+  function valid(value) { return ['analytics','granted','denied'].includes(value); }
+  function apply(value) {
+    choice = value;
+    gtag('consent', 'update', consent(value));
+  }
+  if (valid(choice)) apply(choice);
+  window.kertonConsent = { key, valid, apply, get choice() { return choice; } };
+})();
 </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-FKY0PTZJH2"></script>
 <script>gtag('js',new Date());gtag('config','G-FKY0PTZJH2');</script>
@@ -35,7 +58,7 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="/assets/site.css" rel="stylesheet"/>
+<link href="/assets/site.css?v=20261217" rel="stylesheet"/>
 </head>
 <body>
 <div data-lang="nl" id="app" data-service="fuse_box">
@@ -122,22 +145,12 @@ try{if(localStorage.getItem('kerton-consent')==='granted'){gtag('consent','updat
 <script>(function(){document.getElementById('yr').textContent=new Date().getFullYear();var c=document.getElementById('copy');if(!c)return;c.addEventListener('click',function(){var lbl=c.innerHTML;function done(){c.textContent='Gekopieerd';setTimeout(function(){c.innerHTML=lbl},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var w=getSelection();w.removeAllRanges();w.addRange(r)}try{navigator.clipboard.writeText('+31853334844').then(done,sel)}catch(e){sel()}})})();</script>
 <div aria-label="Cookies" aria-live="polite" class="cookie" hidden="" id="cookie" role="dialog">
 <p>Mogen we Google-cookies gebruiken voor statistieken en advertenties? <a href="/privacyverklaring/">Meer info</a></p>
-<div class="cookie-btns"><button id="ck-no" type="button">Weigeren</button><button class="ok" id="ck-yes" type="button">Accepteren</button></div>
+<div class="cookie-btns">
+  <button id="ck-no" type="button">Weigeren</button>
+  <button id="ck-stats" type="button">Alleen statistiek</button>
+  <button id="ck-yes" type="button">Alles toestaan</button>
 </div>
-<script>
-(function(){
-  var b=document.getElementById('cookie'),k='kerton-consent',v=null;
-  try{v=localStorage.getItem(k)}catch(e){}
-  if(v!=='granted'&&v!=='denied')b.hidden=false;
-  function set(x){try{localStorage.setItem(k,x)}catch(e){}
-    var g=x==='granted'?'granted':'denied';
-    gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});
-    dataLayer.push({event:'consent_update',consent:x});b.hidden=true;}
-  document.getElementById('ck-yes').onclick=function(){set('granted')};
-  document.getElementById('ck-no').onclick=function(){set('denied')};
-})();
-</script>
-<script>(function(){var o=document.getElementById("ck-open"),b=document.getElementById("cookie");if(o&&b)o.addEventListener("click",function(){b.hidden=false;var y=document.getElementById("ck-yes");if(y)y.focus()})})();</script>
-<script src="/assets/contact.js"></script>
+</div>
+<script src="/assets/contact.js?v=20261217"></script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerton · Eigen bezoeken</title>
+<link rel="stylesheet" href="/assets/site.css?v=20261217">
+<style>
+main{width:min(90%,32rem);margin:12vh auto;display:grid;gap:1.2rem}
+main h1{font-size:2rem}main button{padding:1rem;background:#153b43;color:white;border:0;border-radius:10px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<strong>KERTON · TEAM</strong>
+<h1>Eigen bezoeken</h1>
+<p>Deze instelling geldt alleen voor deze browser op dit apparaat. Je cookiekeuze blijft behouden. Na het wissen van sitegegevens moet je de instelling opnieuw kiezen.</p>
+<p role="status" id="status"></p>
+<button type="button" id="toggle" hidden></button>
+<a href="/">Naar de website</a>
+</main>
+<script>
+(() => {
+  const key = 'kerton-internal';
+  const status = document.getElementById('status');
+  const button = document.getElementById('toggle');
+  function render() {
+    try {
+      const excluded = localStorage.getItem(key) === '1';
+      status.textContent = excluded ? 'Deze browser is uitgesloten van Google Analytics.' : 'Deze browser is niet uitgesloten van Google Analytics.';
+      button.textContent = excluded ? 'Uitsluiting opheffen' : 'Deze browser uitsluiten';
+      button.hidden = false;
+    } catch { failure(); }
+  }
+  function failure() {
+    status.textContent = 'Lokale opslag is geblokkeerd. Wijzigingen kunnen niet worden bewaard.';
+    button.hidden = true;
+  }
+  button.addEventListener('click', () => {
+    try {
+      if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+      render();
+    } catch { failure(); }
+  });
+  window.addEventListener('storage', render);
+  render();
+})();
+</script>
+</body>
+</html>

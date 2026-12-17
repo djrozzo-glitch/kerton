@@ -233,8 +233,8 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 20px;justify
 @media (min-width:860px){.callbar{display:none}}
 img{max-width:100%}body{margin:0}[hidden]{display:none!important}
 .cookie{position:fixed;z-index:40;left:var(--gut-l);right:var(--gut-r);bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:460px;margin-inline:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.18);font-size:.88rem;line-height:1.4}
-.cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cookie button{min-height:44px;border-radius:8px;font:700 .9rem/1 var(--f-body);cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cookie-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cookie button{min-height:44px;padding:4px;overflow-wrap:anywhere;border-radius:8px;font:700 .9rem/1 var(--f-body);cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .cookie button:hover{border-color:var(--ink)}
 @media(min-width:860px){.cookie{bottom:16px;right:16px;left:auto;margin:0;max-width:min(460px,46vw)}}
 @media(max-width:859px) and (max-height:620px){
@@ -251,7 +251,7 @@ img{max-width:100%}body{margin:0}[hidden]{display:none!important}
 }
 @media(min-width:520px) and (max-height:540px){
   .cookie{max-width:760px;grid-template-columns:1fr auto;align-items:center}
-  .cookie button{padding-inline:10px}
+  .cookie button{padding-inline:6px}
 }
 
 /* service pages */
