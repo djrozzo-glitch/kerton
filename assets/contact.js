@@ -43,8 +43,8 @@
     '.contact': 'contact', footer: 'footer', 'main': 'content'
   };
   document.addEventListener('click', event => {
-    if (window['ga-disable-G-FKY0PTZJH2']) return;
-    const link = event.target.closest('a[href]');
+    if (!state.allowed()) return;
+    const link = event.target.closest?.('a[href]');
     if (!link) return;
     let name;
     if (link.protocol === 'tel:') name = 'click_call';
@@ -58,6 +58,5 @@
       page_language: document.getElementById('app')?.dataset.lang || document.documentElement.lang
     };
     gtag('event', name, { ...params, transport_type: 'beacon' });
-    window.dataLayer.push({ event: name + '_gtm', ...params });
   });
 })();

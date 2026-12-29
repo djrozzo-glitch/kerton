@@ -8,6 +8,7 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 (function(){
   var key = 'kerton-consent', choice;
+  var id = 'G-FKY0PTZJH2', started = false;
   function consent(value) {
     var ads = value === 'granted' ? 'granted' : 'denied';
     return {
@@ -16,7 +17,7 @@ function gtag(){ dataLayer.push(arguments); }
     };
   }
   gtag('consent', 'default', Object.assign(consent('denied'), {
-    functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500
+    functionality_storage: 'granted', security_storage: 'granted'
   }));
   gtag('set', 'ads_data_redaction', true);
   try {
@@ -24,16 +25,27 @@ function gtag(){ dataLayer.push(arguments); }
     if (localStorage.getItem('kerton-internal') === '1') window['ga-disable-G-FKY0PTZJH2'] = true;
   } catch(e) {}
   function valid(value) { return ['analytics','granted','denied'].includes(value); }
+  function allowed() {
+    return !window['ga-disable-' + id] && (choice === 'analytics' || choice === 'granted');
+  }
   function apply(value) {
     choice = value;
     gtag('consent', 'update', consent(value));
+    // The linked container sends its own page_view at initialization.
+    // Start it once, after consent, with the original landing URL intact.
+    if (started || !allowed()) return;
+    started = true;
+    gtag('js', new Date());
+    gtag('config', id);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
   }
   if (valid(choice)) apply(choice);
-  window.kertonConsent = { key, valid, apply, get choice() { return choice; } };
+  window.kertonConsent = { key, valid, apply, allowed, get choice() { return choice; } };
 })();
 </script>
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-FKY0PTZJH2"></script>
-<script>gtag('js',new Date());gtag('config','G-FKY0PTZJH2');</script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Privacyverklaring | Kerton Onderhoudsbedrijf</title>
 <meta content="Hoe Kerton Onderhoudsbedrijf omgaat met persoonsgegevens, cookies en Google Analytics." name="description"/>
@@ -105,6 +117,6 @@ function gtag(){ dataLayer.push(arguments); }
   <button id="ck-yes" type="button">Alles toestaan</button>
 </div>
 </div>
-<script src="/assets/contact.js?v=20261217"></script>
+<script src="/assets/contact.js?v=20261229"></script>
 </body>
 </html>
