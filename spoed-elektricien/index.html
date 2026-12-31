@@ -3,49 +3,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8"/>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-(function(){
-  var key = 'kerton-consent', choice;
-  var id = 'G-FKY0PTZJH2', started = false;
-  function consent(value) {
-    var ads = value === 'granted' ? 'granted' : 'denied';
-    return {
-      analytics_storage: value === 'analytics' ? 'granted' : ads,
-      ad_storage: ads, ad_user_data: ads, ad_personalization: ads
-    };
-  }
-  gtag('consent', 'default', Object.assign(consent('denied'), {
-    functionality_storage: 'granted', security_storage: 'granted'
-  }));
-  gtag('set', 'ads_data_redaction', true);
-  try {
-    choice = localStorage.getItem(key);
-    if (localStorage.getItem('kerton-internal') === '1') window['ga-disable-G-FKY0PTZJH2'] = true;
-  } catch(e) {}
-  function valid(value) { return ['analytics','granted','denied'].includes(value); }
-  function allowed() {
-    return !window['ga-disable-' + id] && (choice === 'analytics' || choice === 'granted');
-  }
-  function apply(value) {
-    choice = value;
-    gtag('consent', 'update', consent(value));
-    // The linked container sends its own page_view at initialization.
-    // Start it once, after consent, with the original landing URL intact.
-    if (started || !allowed()) return;
-    started = true;
-    gtag('js', new Date());
-    gtag('config', id);
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    document.head.appendChild(script);
-  }
-  if (valid(choice)) apply(choice);
-  window.kertonConsent = { key, valid, apply, allowed, get choice() { return choice; } };
-})();
-</script>
+<script defer src="/assets/contact.js?v=20261231"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Spoed elektricien Den Haag &amp; Randstad · 24/7 storingsdienst | Kerton</title>
 <meta content="Stroomstoring, kortsluiting of aardlekschakelaar die blijft doorslaan? Spoed elektricien in Den Haag, Rotterdam, Delft, Leiden en de Randstad. Dag en nacht bereikbaar: 085 333 48 44." name="description"/>
@@ -70,7 +28,7 @@ function gtag(){ dataLayer.push(arguments); }
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="/assets/site.css?v=20261217" rel="stylesheet"/>
+<link href="/assets/site.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <div data-lang="nl" id="app" data-service="fault">
@@ -156,13 +114,12 @@ function gtag(){ dataLayer.push(arguments); }
 </div>
 <script>(function(){document.getElementById('yr').textContent=new Date().getFullYear();var c=document.getElementById('copy');if(!c)return;c.addEventListener('click',function(){var lbl=c.innerHTML;function done(){c.textContent='Gekopieerd';setTimeout(function(){c.innerHTML=lbl},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var w=getSelection();w.removeAllRanges();w.addRange(r)}try{navigator.clipboard.writeText('+31853334844').then(done,sel)}catch(e){sel()}})})();</script>
 <div aria-label="Cookies" aria-live="polite" class="cookie" hidden="" id="cookie" role="dialog">
-<p>Mogen we Google-cookies gebruiken voor statistieken en advertenties? <a href="/privacyverklaring/">Meer info</a></p>
+<p><b>Cookies</b> Mogen we Google-cookies gebruiken voor statistieken en advertenties? <a href="/privacyverklaring/">Meer info</a></p>
 <div class="cookie-btns">
   <button id="ck-no" type="button">Weigeren</button>
   <button id="ck-stats" type="button">Alleen statistiek</button>
   <button id="ck-yes" type="button">Alles toestaan</button>
 </div>
 </div>
-<script src="/assets/contact.js?v=20261229"></script>
 </body>
 </html>

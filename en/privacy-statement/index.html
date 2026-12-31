@@ -3,49 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-(function(){
-  var key = 'kerton-consent', choice;
-  var id = 'G-FKY0PTZJH2', started = false;
-  function consent(value) {
-    var ads = value === 'granted' ? 'granted' : 'denied';
-    return {
-      analytics_storage: value === 'analytics' ? 'granted' : ads,
-      ad_storage: ads, ad_user_data: ads, ad_personalization: ads
-    };
-  }
-  gtag('consent', 'default', Object.assign(consent('denied'), {
-    functionality_storage: 'granted', security_storage: 'granted'
-  }));
-  gtag('set', 'ads_data_redaction', true);
-  try {
-    choice = localStorage.getItem(key);
-    if (localStorage.getItem('kerton-internal') === '1') window['ga-disable-G-FKY0PTZJH2'] = true;
-  } catch(e) {}
-  function valid(value) { return ['analytics','granted','denied'].includes(value); }
-  function allowed() {
-    return !window['ga-disable-' + id] && (choice === 'analytics' || choice === 'granted');
-  }
-  function apply(value) {
-    choice = value;
-    gtag('consent', 'update', consent(value));
-    // The linked container sends its own page_view at initialization.
-    // Start it once, after consent, with the original landing URL intact.
-    if (started || !allowed()) return;
-    started = true;
-    gtag('js', new Date());
-    gtag('config', id);
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-    document.head.appendChild(script);
-  }
-  if (valid(choice)) apply(choice);
-  window.kertonConsent = { key, valid, apply, allowed, get choice() { return choice; } };
-})();
-</script>
+<script defer src="/assets/contact.js?v=20261231"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Privacy statement | Kerton Onderhoudsbedrijf</title>
 <meta content="How Kerton Onderhoudsbedrijf handles personal data, cookies and Google Analytics." name="description"/>
@@ -70,7 +28,7 @@ function gtag(){ dataLayer.push(arguments); }
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="/assets/site.css?v=20261217" rel="stylesheet"/>
+<link href="/assets/site.css?v=20261231" rel="stylesheet"/>
 </head>
 <body>
 <div data-lang="en" id="app" data-service="privacy">
@@ -93,7 +51,7 @@ function gtag(){ dataLayer.push(arguments); }
 <article class="wrap legal">
 <h1>Privacy statement</h1>
 <p class="legal-upd">Last updated: 13 November 2026</p>
-<section><h2>Who we are</h2><p>Kerton Onderhoudsbedrijf (Chamber of Commerce/KvK 90056310), based in The Hague, is the controller for the processing of personal data described in this privacy statement.</p><p>Questions about privacy? Call <a href="tel:+31853334844">085 333 48 44</a> or send a WhatsApp to <a href="https://wa.me/31686467613" rel="noopener" target="_blank">+31 6 86467613</a>.</p></section><section><h2>What data we process</h2><p>When you call us, send a WhatsApp or give us a job, we process the data you give us yourself:</p><ul><li>name and phone number;</li><li>the address where the work takes place;</li><li>a description of the problem and any photos you send, for example of your meter cupboard;</li><li>email address and invoicing details, if you provide them.</li></ul><p>On this website we also process usage data, see <a href="#cookies">Cookies and analytics</a>.</p></section><section><h2>Purposes and legal basis</h2><ul><li><b>Quotes and carrying out the job</b>: contacting you, scheduling and doing the work. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).</li><li><b>Accounting and invoicing</b>: legal basis: legal obligation (Art. 6(1)(c) GDPR).</li><li><b>Website analytics</b>: measuring how the site is used and how many people call or message via the site. Legal basis: your consent (Art. 6(1)(a) GDPR).</li></ul></section><section id="cookies"><h2>Cookies and analytics</h2><p>We use Google Analytics 4 only if you consent in the cookie notice. Only then are the cookies <code>_ga</code> and <code>_ga_*</code> set (kept for up to 2 years). Among other things we measure page views and clicks on the call and WhatsApp buttons.</p><p>If you do not consent, we set no analytics or advertising cookies. Google may still receive limited cookieless signals (Google Consent Mode) that do not identify you as a visitor.</p><p>Choosing “Analytics only” allows analytics cookies and keeps advertising cookies off. “Accept all” allows both. Your choice is stored in your own browser (<code>kerton-consent</code> in local storage). You can change your choice or withdraw consent at any time via <b>Cookie settings</b> at the bottom of every page.</p></section><section><h2>Other services on this website</h2><ul><li><b>Hosting</b>: the site runs on GitHub Pages (GitHub Inc.). On every visit GitHub processes technical data such as your IP address, including for security.</li><li><b>Fonts</b>: we load fonts from Google Fonts, which means your IP address reaches Google.</li><li><b>WhatsApp</b>: messages you send via WhatsApp go through WhatsApp (Meta), whose own privacy policy also applies.</li></ul><p>Google and GitHub may process data in the United States. Such transfers rely on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p></section><section><h2>Who we share data with</h2><p>We never sell your data. We only share it with the parties we need for the services above, when needed to carry out your job, or when the law requires it.</p></section><section><h2>How long we keep data</h2><ul><li>Data for quotes and jobs: no longer than needed for the job and any warranty or follow-up questions.</li><li>Invoices and accounting records: 7 years, as required by Dutch tax law.</li><li>Analytics data in Google Analytics: up to 14 months.</li></ul></section><section><h2>Your rights</h2><p>You have the right to access, correct or delete your data, to restrict processing, to object and to data portability. You can withdraw consent at any time. Contact us to exercise these rights; we respond within one month.</p><p>Not happy with how we handle your data? You can file a complaint with the Dutch Data Protection Authority, the <a href="https://www.autoriteitpersoonsgegevens.nl" rel="noopener" target="_blank">Autoriteit Persoonsgegevens</a>.</p></section><section><h2>Security</h2><p>The website uses a secure connection (HTTPS). We take appropriate measures to protect your data against loss and unauthorised use.</p></section><section><h2>Changes</h2><p>We may update this privacy statement. The latest version is always on this page.</p></section>
+<section><h2>Who we are</h2><p>Kerton Onderhoudsbedrijf (Chamber of Commerce/KvK 90056310), based in The Hague, is the controller for the processing of personal data described in this privacy statement.</p><p>Questions about privacy? Call <a href="tel:+31853334844">085 333 48 44</a> or send a WhatsApp to <a href="https://wa.me/31686467613" rel="noopener" target="_blank">+31 6 86467613</a>.</p></section><section><h2>What data we process</h2><p>When you call us, send a WhatsApp or give us a job, we process the data you give us yourself:</p><ul><li>name and phone number;</li><li>the address where the work takes place;</li><li>a description of the problem and any photos you send, for example of your meter cupboard;</li><li>email address and invoicing details, if you provide them.</li></ul><p>On this website we also process usage data, see <a href="#cookies">Cookies and analytics</a>.</p></section><section><h2>Purposes and legal basis</h2><ul><li><b>Quotes and carrying out the job</b>: contacting you, scheduling and doing the work. Legal basis: performance of a contract (Art. 6(1)(b) GDPR).</li><li><b>Accounting and invoicing</b>: legal basis: legal obligation (Art. 6(1)(c) GDPR).</li><li><b>Website analytics</b>: measuring how the site is used and how many people call or message via the site. Legal basis: your consent (Art. 6(1)(a) GDPR).</li></ul></section><section id="cookies"><h2>Cookies and analytics</h2><p>We use Google Analytics 4 only if you consent in the cookie notice. Only then are the cookies <code>_ga</code> and <code>_ga_*</code> set (kept for up to 2 years). Among other things we measure page views and clicks on the call and WhatsApp buttons.</p><p>If you do not consent, we set no analytics or advertising cookies. We load the Google tag only after consent. Until you choose, links to other pages on this site may retain general campaign labels. We do not add a unique click ID to these links.</p><p>Choosing “Analytics only” allows analytics cookies and keeps advertising cookies off. “Accept all” allows both. Your choice is stored in your own browser (<code>kerton-consent</code> in local storage). You can change your choice or withdraw consent at any time via <b>Cookie settings</b> at the bottom of every page.</p></section><section><h2>Other services on this website</h2><ul><li><b>Hosting</b>: the site runs on GitHub Pages (GitHub Inc.). On every visit GitHub processes technical data such as your IP address, including for security.</li><li><b>Fonts</b>: we load fonts from Google Fonts, which means your IP address reaches Google.</li><li><b>WhatsApp</b>: messages you send via WhatsApp go through WhatsApp (Meta), whose own privacy policy also applies.</li></ul><p>Google and GitHub may process data in the United States. Such transfers rely on the EU-US Data Privacy Framework or the European Commission's standard contractual clauses.</p></section><section><h2>Who we share data with</h2><p>We never sell your data. We only share it with the parties we need for the services above, when needed to carry out your job, or when the law requires it.</p></section><section><h2>How long we keep data</h2><ul><li>Data for quotes and jobs: no longer than needed for the job and any warranty or follow-up questions.</li><li>Invoices and accounting records: 7 years, as required by Dutch tax law.</li><li>Analytics data in Google Analytics: up to 14 months.</li></ul></section><section><h2>Your rights</h2><p>You have the right to access, correct or delete your data, to restrict processing, to object and to data portability. You can withdraw consent at any time. Contact us to exercise these rights; we respond within one month.</p><p>Not happy with how we handle your data? You can file a complaint with the Dutch Data Protection Authority, the <a href="https://www.autoriteitpersoonsgegevens.nl" rel="noopener" target="_blank">Autoriteit Persoonsgegevens</a>.</p></section><section><h2>Security</h2><p>The website uses a secure connection (HTTPS). We take appropriate measures to protect your data against loss and unauthorised use.</p></section><section><h2>Changes</h2><p>We may update this privacy statement. The latest version is always on this page.</p></section>
 </article>
 </main>
 <footer>
@@ -110,13 +68,12 @@ function gtag(){ dataLayer.push(arguments); }
 </div>
 <script>(function(){document.getElementById('yr').textContent=new Date().getFullYear();var c=document.getElementById('copy');if(!c)return;c.addEventListener('click',function(){var lbl=c.innerHTML;function done(){c.textContent='Copied';setTimeout(function(){c.innerHTML=lbl},1600)}function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('num'));var w=getSelection();w.removeAllRanges();w.addRange(r)}try{navigator.clipboard.writeText('+31853334844').then(done,sel)}catch(e){sel()}})})();</script>
 <div aria-label="Cookies" aria-live="polite" class="cookie" hidden="" id="cookie" role="dialog">
-<p><b>Cookies.</b> We use Google analytics and advertising cookies to measure how the site is used. Only with your consent. <a href="/en/privacy-statement/">More info</a></p>
+<p><b>Cookies</b> May we use Google cookies for analytics and ads? <a href="/en/privacy-statement/">Details</a></p>
 <div class="cookie-btns">
   <button id="ck-no" type="button">Decline</button>
   <button id="ck-stats" type="button">Analytics only</button>
   <button id="ck-yes" type="button">Accept all</button>
 </div>
 </div>
-<script src="/assets/contact.js?v=20261229"></script>
 </body>
 </html>
